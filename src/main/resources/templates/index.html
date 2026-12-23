@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AEROWAVE — Smart Weather Tracking Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" th:href="@{/css/aerowave.css}"/>
+</head>
+<body th:attr="data-weather-theme=${activeTheme}">
+<div id="atmosphere-layer" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <div class="sun-corona"></div>
+    <div class="sun-shafts"></div>
+    <div class="cloud-bank cloud-bank-1"></div>
+    <div class="cloud-bank cloud-bank-2"></div>
+    <div class="cloud-bank cloud-bank-3"></div>
+    <div class="frost-vignette"></div>
+    <div class="aurora-ribbon"></div>
+    <div class="night-moon"></div>
+    <div class="lightning-overlay"></div>
+    <canvas id="weather-canvas"></canvas>
+</div>
+
+<header class="aw-header">
+    <div class="aw-header-inner">
+        <button type="button" class="aw-brand" data-view-target="overview">AEROWAVE</button>
+        <nav class="aw-nav" aria-label="Primary navigation">
+            <button type="button" class="aw-nav-btn active" data-view-target="overview">Overview</button>
+            <button type="button" class="aw-nav-btn" data-view-target="forecast">Forecast</button>
+            <button type="button" class="aw-nav-btn" data-view-target="map">Map</button>
+            <button type="button" class="aw-nav-btn" data-view-target="air-quality">Air Quality</button>
+            <button type="button" class="aw-nav-btn" data-view-target="alerts">Alerts</button>
+            <button type="button" class="aw-nav-btn" data-view-target="saved">Saved</button>
+            <button type="button" class="aw-nav-btn" data-view-target="settings">Settings</button>
+        </nav>
+        <button type="button" id="open-search-btn" class="aw-accent-btn">Search city</button>
+    </div>
+</header>
+
+<main class="aw-main">
+    <div id="sample-banner" class="aw-banner" th:if="${weather.isSampleData}">
+        Showing <strong>sample demonstration data</strong> because Open-Meteo is temporarily unavailable.
+    </div>
+
+    <section id="view-overview" class="aw-view active"></section>
+    <section id="view-forecast" class="aw-view"></section>
+    <section id="view-map" class="aw-view"></section>
+    <section id="view-air-quality" class="aw-view"></section>
+    <section id="view-alerts" class="aw-view"></section>
+    <section id="view-saved" class="aw-view"></section>
+    <section id="view-settings" class="aw-view"></section>
+</main>
+
+<footer class="aw-footer">
+    <span>AEROWAVE · CODTECH IT Solutions Java Development Internship (Intern ID: CIS908)</span>
+    <span id="footer-meta">Powered by Spring Boot, Thymeleaf &amp; Open-Meteo</span>
+</footer>
+
+<!-- Search Modal -->
+<div id="search-modal" class="aw-modal" hidden role="dialog" aria-modal="true" aria-label="Search location">
+    <div class="aw-modal-card glass-panel">
+        <div class="aw-search-row">
+            <input id="search-input" type="text" placeholder="Search any city, region, or country..." aria-label="Search location"/>
+            <button type="button" id="close-search-btn" class="aw-ghost-btn">Close</button>
+        </div>
+        <div id="search-results" class="aw-search-results"></div>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div id="share-modal" class="aw-modal" hidden role="dialog" aria-modal="true" aria-label="Share summary">
+    <div class="aw-modal-card glass-panel">
+        <h2 class="aw-h2">Share Weather Summary</h2>
+        <pre id="share-text" class="aw-share-pre"></pre>
+        <div class="aw-modal-actions">
+            <button type="button" id="close-share-btn" class="aw-ghost-btn">Close</button>
+            <button type="button" id="copy-share-btn" class="aw-accent-btn">Copy summary</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="aw-toast glass-panel" hidden role="status"></div>
+
+<script th:inline="javascript">
+    window.__INITIAL_WEATHER__ = /*[[${weather}]]*/ null;
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script th:src="@{/js/aerowave.js}"></script>
+</body>
+</html>
