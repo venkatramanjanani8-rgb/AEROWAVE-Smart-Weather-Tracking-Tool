@@ -65,7 +65,7 @@ The application uses real-time weather data from the Open-Meteo API and presents
 ![Air Quality Monitor](Screenshots/Air_Quality_Monitor.png)
 
 ### Weather Alerts
-![Weather Alerts](Screenshots/Weather_Alert.png)
+![Weather Alerts](Screenshots/Weather_Alerts.png)
 
 ### Weather Map
 ![Weather Map](Screenshots/Weather_Map.png)
